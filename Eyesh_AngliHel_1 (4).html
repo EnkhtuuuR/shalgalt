@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЭШ Англи Хэл — Түвшин Сорих Материал</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap') screen;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --amber:#E8821A;--amber-dark:#C46A0D;--amber-light:#F5A340;
+  --amber-pale:#FEF3E2;--amber-tint:#FDF0D5;--amber-muted:#F9C97C;
+  --warm-white:#FFFCF7;--card-bg:#FFFFFF;--border:#F0D9B5;--border-soft:#FAE8C8;
+  --text-main:#2D1F0A;--text-sec:#7A5C32;--text-muted:#A8845A;
+  --green:#10B981;--green-dark:#059669;--green-pale:#ECFDF5;--green-bdr:#6EE7B7;
+  --success:#5A9E3A;--success-bg:#EEF7E6;--success-bdr:#7DC654;
+  --error:#D44B3A;--error-bg:#FDF0EE;--error-bdr:#E87A6A;
+  --shadow-sm:0 1px 3px rgba(180,100,20,.08);--shadow-md:0 4px 16px rgba(180,100,20,.12);
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--warm-white);color:var(--text-main);min-height:100vh;line-height:1.6}
+
+/* ── COVER ── */
+#cover-view{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;background:linear-gradient(160deg,#C46A0D 0%,#E8821A 45%,#F5A340 100%);position:relative}
+#cover-view::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 25%,rgba(255,220,130,.2) 0%,transparent 60%);pointer-events:none}
+.cover-card{background:rgba(255,255,255,.97);border-radius:24px;padding:2.5rem 2rem;max-width:480px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.18);position:relative;z-index:1}
+.cover-badge{display:inline-flex;align-items:center;gap:6px;background:var(--amber-pale);border:1.5px solid var(--border);border-radius:100px;padding:5px 14px;font-size:12px;font-weight:700;color:var(--amber-dark);text-transform:uppercase;letter-spacing:.07em;margin-bottom:1.25rem}
+.cover-badge::before{content:'';width:7px;height:7px;background:var(--amber);border-radius:50%}
+.cover-title{font-size:28px;font-weight:800;color:var(--text-main);line-height:1.2;margin-bottom:.4rem}
+.cover-title span{color:var(--amber-dark)}
+.cover-sub{font-size:15px;font-weight:600;color:var(--text-sec);margin-bottom:.75rem}
+.cover-desc{font-size:13px;color:var(--text-muted);margin-bottom:1.75rem;line-height:1.7}
+.cover-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:2rem}
+.cover-stat{background:var(--amber-pale);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center}
+.cover-stat-num{font-size:22px;font-weight:800;color:var(--amber-dark)}
+.cover-stat-lbl{font-size:10px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.btn-start{width:100%;padding:16px;background:linear-gradient(135deg,var(--green-dark),var(--green));border:none;border-radius:var(--radius-md);color:#fff;font-size:18px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 4px 20px rgba(16,185,129,.4);transition:transform .15s,box-shadow .15s;letter-spacing:.03em;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:52px}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(16,185,129,.5)}
+.btn-start:active{transform:translateY(0);opacity:.9}
+
+/* ── MAIN WRAP ── */
+.page-header{background:linear-gradient(135deg,#C46A0D 0%,#E8821A 50%,#F5A340 100%);padding:0.5rem 1rem 1.75rem;position:relative;overflow:hidden}
+.page-header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(255,220,130,.25) 0%,transparent 60%);pointer-events:none}
+.header-inner{max-width:720px;margin:0 auto;position:relative}
+.header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);border-radius:100px;padding:4px 12px;font-size:11px;font-weight:700;color:#fff;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.header-title{font-size:20px;font-weight:700;color:#fff;line-height:1.3}
+.header-sub{font-size:12px;color:rgba(255,255,255,.8);margin-top:3px}
+.main-wrap{max-width:720px;margin:-1.25rem auto 2rem;padding:0 1rem}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);padding:1.5rem}
+
+/* ── PROGRESS ── */
+.progress-area{margin-bottom:1.25rem}
+.progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.progress-label{font-size:11px;font-weight:700;color:var(--text-sec);text-transform:uppercase;letter-spacing:.05em}
+.progress-counter{font-size:12px;font-weight:700;color:var(--amber)}
+.progress-track{height:6px;background:var(--border-soft);border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--amber-dark),var(--amber-light));border-radius:100px;transition:width .4s cubic-bezier(.4,0,.2,1)}
+
+/* ── SECTION LABEL ── */
+.section-title{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;color:var(--amber-dark);text-transform:uppercase;letter-spacing:.08em;background:var(--amber-pale);border:1px solid var(--border);border-radius:100px;padding:3px 10px;margin-bottom:.875rem}
+.section-title::before{content:'';width:5px;height:5px;background:var(--amber);border-radius:50%;flex-shrink:0}
+
+/* ── CONTEXT BLOCK ── */
+.context-block{background:var(--amber-pale);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:1rem;font-size:13px;color:var(--text-sec);line-height:1.7;white-space:pre-wrap;max-height:220px;overflow-y:auto}
+.context-block.passage{max-height:260px}
+.context-label{font-size:10px;font-weight:700;color:var(--amber-dark);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+
+/* ── OPTION BUTTON RESET ── */
+button.opt{appearance:none;-webkit-appearance:none}
+
+/* ── QUESTION ── */
+.q-block{background:var(--warm-white);border:1px solid var(--border-soft);border-radius:var(--radius-md);padding:1.25rem;margin-bottom:.875rem}
+.q-text{font-size:15px;color:var(--text-main);line-height:1.7;margin-bottom:1rem;white-space:pre-line}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:linear-gradient(135deg,var(--amber-dark),var(--amber));color:#fff;border-radius:50%;font-size:12px;font-weight:700;margin-right:8px;vertical-align:middle;flex-shrink:0}
+.options{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:12px 12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:background .15s,border-color .15s,transform .1s,box-shadow .15s;background:#fff;width:100%;text-align:left;font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px}
+.opt:hover{background:var(--amber-pale);border-color:var(--amber-muted);transform:translateX(2px);box-shadow:var(--shadow-sm)}
+.opt:active{transform:translateX(1px);background:var(--amber-tint)}
+.opt.selected{background:var(--amber-tint);border-color:var(--amber);box-shadow:0 0 0 3px rgba(232,130,26,.12)}
+.opt.selected .opt-letter{background:var(--amber);color:#fff;border-color:var(--amber)}
+.opt.show-correct{background:var(--success-bg);border-color:var(--success-bdr);cursor:default}
+.opt.show-correct .opt-letter{background:var(--success);color:#fff;border-color:var(--success)}
+.opt.wrong{background:var(--error-bg);border-color:var(--error-bdr);cursor:default}
+.opt.wrong .opt-letter{background:var(--error);color:#fff;border-color:var(--error)}
+.opt-letter{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;background:var(--amber-pale);border:1.5px solid var(--border);border-radius:5px;font-size:12px;font-weight:700;color:var(--text-sec);flex-shrink:0;margin-top:1px;transition:background .15s,color .15s,border-color .15s}
+.opt-label{font-size:14px;color:var(--text-main);line-height:1.55}
+.explanation{display:none;margin-top:12px;padding:12px 14px;background:linear-gradient(135deg,var(--amber-pale),#fff8ee);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:var(--radius-sm);font-size:13px;color:var(--text-sec);line-height:1.6}
+.explanation.show{display:block}
+
+/* ── NAV BUTTONS ── */
+.nav-btns{display:flex;gap:10px;margin-top:1.25rem;flex-wrap:wrap}
+.btn{padding:11px 20px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:#fff;cursor:pointer;font-size:14px;font-weight:500;color:var(--text-sec);font-family:inherit;transition:background .15s,border-color .15s,box-shadow .15s,transform .1s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;min-height:44px}
+.btn:hover{background:var(--amber-pale);border-color:var(--amber-muted);box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.btn:active{transform:translateY(0);background:var(--amber-pale)}
+.btn.primary{background:linear-gradient(135deg,var(--amber-dark),var(--amber));border-color:transparent;color:#fff;box-shadow:0 2px 8px rgba(196,106,13,.35)}
+.btn.primary:hover{background:linear-gradient(135deg,#a85a0a,var(--amber-dark));box-shadow:0 4px 14px rgba(196,106,13,.4)}
+.btn.green{background:linear-gradient(135deg,var(--green-dark),var(--green));border-color:transparent;color:#fff;box-shadow:0 2px 8px rgba(16,185,129,.3)}
+.btn.green:hover{background:linear-gradient(135deg,#047857,var(--green-dark));box-shadow:0 4px 14px rgba(16,185,129,.4)}
+
+/* ── SCORE ── */
+.score-card{display:none;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.score-hero{text-align:center;padding:1.5rem 0 1rem;border-bottom:1px solid var(--border-soft);margin-bottom:1.25rem}
+.score-ring-wrap{display:inline-flex;align-items:center;justify-content:center;position:relative;width:120px;height:120px;margin-bottom:1rem}
+.score-ring-svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.score-ring-bg{fill:none;stroke:var(--border-soft);stroke-width:10}
+.score-ring-fg{fill:none;stroke:var(--amber);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1)}
+.score-big{font-size:30px;font-weight:800;color:var(--amber-dark);position:relative;z-index:1}
+.score-grade{font-size:16px;font-weight:700;color:var(--text-main);margin-bottom:3px}
+.score-desc{font-size:13px;color:var(--text-muted)}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.25rem}
+.score-metric{background:var(--amber-pale);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center}
+.metric-num{font-size:24px;font-weight:800;color:var(--amber-dark)}
+.metric-lbl{font-size:10px;font-weight:600;color:var(--text-muted);margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+
+/* ── REVIEW ── */
+#review-view{display:none}
+.review-heading{font-size:12px;font-weight:700;color:var(--text-sec);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border-soft)}
+.review-item{display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:var(--radius-sm);margin-bottom:8px;font-size:13px;line-height:1.55;border:1px solid transparent}
+.review-item.bad{background:var(--error-bg);border-color:var(--error-bdr)}
+.review-item.ok{background:var(--success-bg);border-color:var(--success-bdr)}
+.ri-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal;flex-shrink:0;margin-top:1px}
+.review-item.bad .ri-icon{background:var(--error);color:#fff}
+.review-item.ok .ri-icon{background:var(--success);color:#fff}
+.ri-text{color:var(--text-main);font-weight:500}
+.ri-tip{color:var(--text-muted);font-size:12px;margin-top:3px}
+.ri-ans{font-size:12px;margin-top:3px}
+.ri-ans .correct{color:var(--success);font-weight:600}
+.ri-ans .wrong-ans{color:var(--error)}
+.all-correct{text-align:center;padding:20px;background:var(--success-bg);border:1px solid var(--success-bdr);border-radius:var(--radius-md);font-size:15px;font-weight:600;color:var(--success)}
+
+@media(max-width:600px){
+  /* Cover */
+  #cover-view::before{display:none}
+  #cover-view{padding:1rem 0.75rem;justify-content:flex-start;padding-top:2rem}
+  .cover-card{padding:1.5rem 1.125rem;border-radius:18px}
+  .cover-title{font-size:21px}
+  .cover-sub{font-size:13px;margin-bottom:.5rem}
+  .cover-desc{font-size:12px;margin-bottom:1rem;line-height:1.5}
+  .cover-badge{margin-bottom:.875rem}
+  .cover-stat-num{font-size:18px}
+  .cover-stats{gap:7px;margin-bottom:1.25rem}
+  .btn-start{font-size:16px;padding:14px}
+
+  /* Header */
+  .page-header{padding:0.4rem 0.75rem 1.5rem}
+  .header-title{font-size:14px!important}
+
+  /* Card & wrap */
+  .main-wrap{margin:-1rem auto 1rem;padding:0 0.5rem}
+  .card{padding:0.875rem;border-radius:var(--radius-md)}
+
+  /* Progress */
+  .progress-label{font-size:10px}
+  .progress-counter{font-size:11px}
+
+  /* Context */
+  .context-block{font-size:12px;padding:10px 12px;max-height:150px;line-height:1.6}
+  .context-block.passage{max-height:180px}
+  .context-label{font-size:9px}
+
+  /* Question */
+  .q-block{padding:0.875rem}
+  .q-text{font-size:14px;line-height:1.65}
+  .q-num{width:23px;height:23px;font-size:11px}
+
+  /* Options */
+  .opt{padding:11px 10px;gap:8px}
+  .opt-letter{min-width:24px;height:24px;font-size:12px}
+  .opt-label{font-size:13px;line-height:1.5}
+
+  /* Nav buttons - full width row on mobile */
+  .nav-btns{gap:8px}
+  .nav-btns .btn{flex:1;padding:12px 8px;font-size:13px;text-align:center;justify-content:center}
+
+  /* Score */
+  .score-grid{grid-template-columns:repeat(2,1fr)}
+  .metric-num{font-size:20px}
+
+  /* Review */
+  .review-item{padding:10px;gap:8px}
+  .ri-icon{width:18px;height:18px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div id="cover-view">
+  <div class="cover-card">
+    <div class="cover-badge">Элсэлтийн шалгалт бэлтгэл</div>
+    <div class="cover-title">ЭШ <span>Англи Хэл</span></div>
+    <div class="cover-sub">Түвшин сорих материал</div>
+    <div class="cover-desc">
+      Grammar · Vocabulary · Communication · Reading<br>
+      болон Part II — Нийт 63 асуулт · 4 хэсэг
+    </div>
+    <div class="cover-stats">
+      <div class="cover-stat"><div class="cover-stat-num">63</div><div class="cover-stat-lbl">Асуулт</div></div>
+      <div class="cover-stat"><div class="cover-stat-num">4</div><div class="cover-stat-lbl">Хэсэг</div></div>
+      <div class="cover-stat"><div class="cover-stat-num">800</div><div class="cover-stat-lbl">Оноо</div></div>
+    </div>
+    <!-- form onsubmit works on every browser/device without exception -->
+    <form onsubmit="startTest();return false;" style="margin:0;width:100%">
+      <button type="submit" class="btn-start">🚀 Эхлэх</button>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════ TEST ══════════ -->
+<div id="test-view" style="display:none">
+  <div class="page-header">
+    <div class="header-inner">
+      <div class="header-title" style="font-size:16px">ЭШ Англи Хэл — Түвшин сорих материал</div>
+    </div>
+  </div>
+  <div class="main-wrap">
+    <div class="card">
+      <div class="progress-area">
+        <div class="progress-row">
+          <span class="progress-label">Явц</span>
+          <span class="progress-counter" id="counter">1 / 71</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+      </div>
+      <div id="q-container"></div>
+      <div class="nav-btns">
+        <button class="btn" id="prev-btn" onclick="goTo(cur-1)">← Өмнөх</button>
+        <button class="btn" id="next-btn" onclick="goTo(cur+1)">Дараах →</button>
+        <button class="btn green" id="submit-btn" onclick="submitTest()" style="display:none">Дуусгах ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SCORE ══════════ -->
+<div id="score-view" style="display:none">
+  <div class="page-header">
+    <div class="header-inner">
+      <div class="header-badge">Үр дүн</div>
+      <div class="header-title">Шалгалт дууссан</div>
+    </div>
+  </div>
+  <div class="main-wrap">
+    <div class="card score-card" id="score-card" style="display:block">
+      <div class="score-hero">
+        <div class="score-ring-wrap">
+          <svg class="score-ring-svg" viewBox="0 0 120 120">
+            <circle class="score-ring-bg" cx="60" cy="60" r="50"/>
+            <circle class="score-ring-fg" id="ring-fg" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+          </svg>
+          <span class="score-big" id="sc-pct">0%</span>
+        </div>
+        <div class="score-grade" id="sc-grade"></div>
+        <div class="score-desc" id="sc-desc"></div>
+      </div>
+      <div class="score-grid">
+        <div class="score-metric"><div class="metric-num" id="sc-correct">0</div><div class="metric-lbl">Зөв хариулт</div></div>
+        <div class="score-metric"><div class="metric-num" id="sc-wrong">0</div><div class="metric-lbl">Буруу хариулт</div></div>
+        <div class="score-metric"><div class="metric-num" id="sc-skip">0</div><div class="metric-lbl">Хариулаагүй</div></div>
+        <div class="score-metric"><div class="metric-num" id="sc-score">0</div><div class="metric-lbl">Нийт оноо</div></div>
+      </div>
+      <div class="nav-btns" style="justify-content:center">
+        <button class="btn primary" onclick="restartTest()">↺ Дахин эхлэх</button>
+        <button class="btn" onclick="showReview()">Алдаагаа харах →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ REVIEW ══════════ -->
+<div id="review-view" style="display:none">
+  <div class="page-header">
+    <div class="header-inner">
+      <div class="header-badge">Алдааны шинжилгээ</div>
+      <div class="header-title">Хаана алдсанаа харах</div>
+      <div class="header-sub">Монгол хэлээр тайлбартай</div>
+    </div>
+  </div>
+  <div class="main-wrap">
+    <div class="card">
+      <div id="review-content"></div>
+      <div class="nav-btns" style="justify-content:center;margin-top:1.5rem">
+        <button class="btn primary" onclick="restartTest()">↺ Дахин эхлэх</button>
+        <button class="btn" onclick="backToScore()">← Үр дүн рүү буцах</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const Q=[
+// ─── SECTION 1 — GRAMMAR (1-13) ───
+{s:"Section 1 — Grammar",n:1,q:"I don't mind __________ a cat in my house so long as it doesn't smell.",opts:["had","have","to have","having","have to"],ans:3,tip:"'Don't mind + gerund (-ing)' бүтэц хэрэглэнэ. 'I don't mind doing something' = ямар нэг зүйл хийхэд санаа зовохгүй байх."},
+{s:"Section 1 — Grammar",n:2,q:"Let's go and have a cup of coffee. We have _______ time before the train leaves.",opts:["few","no","a little","little","any"],ans:2,tip:"'Time' тооллогдохгүй нэр үг тул 'a little' (бага зэрэг) хэрэглэнэ. 'Few' тооллогдох нэр үгтэй хэрэглэгддэг."},
+{s:"Section 1 — Grammar",n:3,q:"The house was empty for a month _________ my neighbors moved out.",opts:["while","until","during","after","before"],ans:3,tip:"'After' = ...дараа. Хөрш нүүсний ДАРАА байшин хоосон байсан. 'Before' буруу, учир нь нүүхийн өмнө хоосон биш байсан."},
+{s:"Section 1 — Grammar",n:5,q:"Eventually you'll __________ the smells in the laboratory.",opts:["got use to","get use to","used to","got used to","get used to"],ans:4,tip:"'Get used to + noun/gerund' = ямар нэг зүйлд дасах. Ирээдүйн цаг тул 'will get used to' зөв."},
+{s:"Section 1 — Grammar",n:6,q:"I regret __________ you that you are not selected for the interview.",opts:["told","telling","tell","having told","to tell"],ans:4,tip:"'Regret + to infinitive' = муу мэдээ хэлэхдээ харамсах (одоо үйлдэж буй). 'Regret + -ing' = өнгөрсөн үйлдлийг харамсах."},
+{s:"Section 1 — Grammar",n:7,q:"Your apartment is old and small. You would like to live in a nice big apartment.\nYou say: I wish I __________ in a nice big apartment.",opts:["would live","were living","had lived","have lived","lived"],ans:4,tip:"'I wish + past simple' = одоогийн бодит бус хүсэл. 'Lived' = зөв хэлбэр."},
+{s:"Section 1 — Grammar",n:8,q:"The boys __________ by the police on their way home.",opts:["have stopped","stopped","had stopped","was stopped","were stopped"],ans:4,tip:"'The boys' олон тоо тул идэвхгүй байдлын олон тооны хэлбэр 'were stopped' хэрэглэнэ."},
+{s:"Section 1 — Grammar",n:9,q:'Direct speech: "I\'m waiting for my English exam result," Chimgee said.\nReported speech: Chimgee said (that) __________.',opts:["she is waiting for my English exam result","she has been waiting for her English exam result","she waited for her English exam result","she was waiting for her English exam result","she was waiting for my English exam result"],ans:3,tip:"Шууд бус яриа: 'I' → 'she', 'am waiting' → 'was waiting', 'my' → 'her'. D хариулт зөв."},
+{s:"Section 1 — Grammar",n:10,q:"__________ the room is clean, I don't mind which hotel we stay at.",opts:["Unless","Because of","Provided","So","In spite of"],ans:2,tip:"'Provided (that)' = хэрэв...бол. Нөхцөлт холбоос. 'Provided the room is clean' = өрөө цэвэр бол."},
+{s:"Section 1 — Grammar",n:11,q:"If he __________ too much, he wouldn't have felt sick.",opts:["hadn't been eaten","didn't eat","hasn't eaten","hadn't eaten","wasn't eating"],ans:3,tip:"3-р нөхцөлт: 'If + had + past participle, would + have + past participle'. 'Hadn't eaten' = зөв."},
+{s:"Section 1 — Grammar",n:12,q:"By the time I __________ back to the bathroom, the bath __________.",opts:["got / already overflowed","get / had already overflowed","had got / had already overflowed","got / have already overflowed","got / had already overflowed"],ans:4,tip:"'By the time + past simple, past perfect' бүтэц. 'Got' (энгийн өнгөрсөн) + 'had already overflowed' (өнгөрсөн төгс цаг) = зөв."},
+{s:"Section 1 — Grammar (Алдаа олох)",n:13,q:"Five-credits-hour courses are approved for the student's work in the major field of interest.\nДоогуур зурсан хэсгүүдийн алдааг ол:",opts:["five-credits-hour","are approved","student's","the major","of interest"],ans:0,tip:"Нийлмэл тэмдэг нэрд (compound adjective) тоо ганц тооны хэлбэртэй байна: 'five-credit-hour' байх ёстой — 'credits' биш, 'credit'."},
+
+// ─── CONVERSATION EXERCISE (14-16) ───
+{s:"Conversation Exercise",n:14,context:"T: You went to Professor Lee's geography lecture yesterday, didn't you?\nM: Yeah, but I didn't understand very much.\nT: [14] __________ . But don't worry about it, it's only the first one.\nM: [15] __________ .\nT: Anyway, how's your first week going?\nM: Oh, it's just been crazy. I haven't stopped since I got here.\nT: [16] __________ . And it's a huge campus - I keep getting lost!",q:"T-ийн [14] хариултыг сонго: '__________ . But don't worry about it, it's only the first one.'",opts:["Neither did I","Yeah, I suppose so","Yes, so do I","So am I","No, me neither"],ans:0,tip:"M 'didn't understand' гэсэн тул T ч адил ойлгоогүй гэдгийг 'Neither did I' (Би ч бас ойлгоогүй) хэлбэрээр илэрхийлнэ."},
+{s:"Conversation Exercise",n:15,context:"T: Neither did I. But don't worry about it, it's only the first one.\nM: [15] __________ .\nT: Anyway, how's your first week going?",q:"M-ийн [15] хариултыг сонго: '__________ .'",opts:["Neither did I","Yeah, I suppose so","Yes, so do I","So am I","No, me neither"],ans:1,tip:"'Yeah, I suppose so' = тийм ч байж болох, тийм биз дэ — зөвшилцөх зөөлөн хариулт."},
+{s:"Conversation Exercise",n:16,context:"M: Oh, it's just been crazy. I haven't stopped since I got here.\nT: [16] __________ . And it's a huge campus - I keep getting lost!",q:"T-ийн [16] хариултыг сонго: '__________ . And it's a huge campus - I keep getting lost!'",opts:["Neither did I","Yeah, I suppose so","Yes, so do I","So am I","No, me neither"],ans:3,tip:"M 'I haven't stopped' — маш завгүй байна. T 'So am I' = Би ч бас (адилхан завгүй байна) гэсэн утгатай."},
+
+// ─── BEST ANSWER EXERCISE (17-18) ───
+{s:"Best Answer Exercise",n:17,context:"Steve: Hey, I heard you're looking for a different apartment.\nEllen: Yeah, the place I'm in now is a real dump.\nSteve: It looked okay when I was there.\nEllen: Oh, the boiler keeps breaking and when it does, we lose the heat for several days at a time.\nSteve: Why doesn't the owner replace it?\nEllen: Well, she says it's cheaper to keep fixing it. She's a nice enough person; just sort of stingy. In any case, I'm sick of being cold.",q:"What's wrong with the woman's current apartment?",opts:["The owner is unpleasant.","It's too noisy.","It's not convenient to the university.","The heating system is defective.","She is pleased with her apartment."],ans:3,tip:"Ellen дулаалгын тогоо байнга эвдэрч, хэдэн хоног дулаангүй байдаг гэж хэлсэн. D 'The heating system is defective' (дулаалгын систем эвдэрсэн) = зөв."},
+{s:"Best Answer Exercise",n:18,context:"Steve: Can you get your deposit back if you move?\nEllen: If I give two months' notice, I can get the whole thing back.",q:"What must the woman do to have her deposit returned?",opts:["Lose the heating at the end of the month.","Alert the housing authorities to her problem.","Move to another apartment in the same building.","Leave by the end of the month.","Tell her owner two months in advance that she's moving."],ans:4,tip:"Ellen 'If I give two months' notice' гэж хэлсэн. 'Notice' = урьдчилан мэдэгдэх. E 'Tell her owner two months in advance' = зөв."},
+
+// ─── SECTION 2 — VOCABULARY Task 1 (19-27) ───
+{s:"Section 2 — Vocabulary",n:19,q:"Which item is made from cotton?",opts:["a raincoat","a shirt","a wristband","nylons","a jumper"],ans:1,tip:"Цамц (shirt) хөвөн (cotton) даавуугаар хийгддэг. Raincoat усны материалаар, nylons синтетик материалаар хийгддэг."},
+{s:"Section 2 — Vocabulary",n:20,q:"A young horse is called? A ________.",opts:["fawn","kid","cub","lamb","foal"],ans:4,tip:"Морины унага = 'foal'. fawn = маралын унага, kid = ямааны унага, cub = баавгайн гүлзэн, lamb = хурга."},
+{s:"Section 2 — Vocabulary",n:21,q:"A _______ is a part of the building where a vehicle is kept.",opts:["garage","patio","garden","shade","concrete"],ans:0,tip:"Машин хадгалах байр = 'garage'. Patio = гадна талбай, garden = цэцэрлэг."},
+{s:"Section 2 — Vocabulary",n:22,q:"A _______ uses a computer or smartphone to commit crimes.",opts:["kidnapper","fraudster","vandal","mugger","cybercriminal"],ans:4,tip:"Компьютер, смартфон ашиглан гэмт хэрэг үйлдэгч = 'cybercriminal'."},
+{s:"Section 2 — Vocabulary",n:23,q:"Teaching English in a lively interesting way increases students' __________ to learn.",opts:["volunteering","tolerance","motivation","diversity","automation"],ans:2,tip:"'Motivation' = сэдэл, хөшүүрэг. Суралцах хүслийг нэмэгдүүлнэ."},
+{s:"Section 2 — Vocabulary",n:27,q:"Regular exercise is good for your body and brain. It _______ your blood with oxygen.",opts:["stores","enriches","influences","processes","produces"],ans:1,tip:"'Enrich' = баяжуулах. 'Enriches your blood with oxygen' = цусыг хүчилтөрөгчөөр баяжуулна."},
+
+// ─── SECTION 2 — VOCABULARY Task 2 — Fill in Story (28-32) ───
+{s:"Section 2 — Vocabulary (Fill in Story)",n:28,context:"Word box: A. suspected  B. heard  C. questioned  D. charged  E. convicted\n\nA few months ago Ron was arrested by the police.",q:"Ron was arrested by the police, who __________ him of being involved in a robbery at a local post office.",opts:["suspected","heard","questioned","charged","convicted"],ans:0,tip:"'Suspect someone of' = хэн нэгнийг ямар нэг зүйлд сэжиглэх. Баривчлагдахдаа эхлээд сэжиглэгддэг."},
+{s:"Section 2 — Vocabulary (Fill in Story)",n:29,context:"Word box: A. suspected  B. heard  C. questioned  D. charged  E. convicted",q:"He had been __________ previously of petty crime, but never anything serious.",opts:["suspected","heard","questioned","charged","convicted"],ans:4,tip:"'Be convicted of' = ял шийтгүүлэх, буруутай гэж шүүхэд тогтоогдох."},
+{s:"Section 2 — Vocabulary (Fill in Story)",n:30,context:"Word box: A. suspected  B. heard  C. questioned  D. charged  E. convicted",q:"The police __________ him for several hours.",opts:["suspected","heard","questioned","charged","convicted"],ans:2,tip:"'Question someone' = байцаах, мөрдөн шалгах. Цагдаа хэдэн цаг байцаасан."},
+{s:"Section 2 — Vocabulary (Fill in Story)",n:31,context:"Word box: A. suspected  B. heard  C. questioned  D. charged  E. convicted",q:"The police finally __________ him with robbery.",opts:["suspected","heard","questioned","charged","convicted"],ans:3,tip:"'Charge someone with' = яллагдагчаар татах, хэрэг үүсгэх."},
+
+// ─── SECTION 2 — VOCABULARY Task 3 — Phrasal Verbs (33-35) ───
+{s:"Section 2 — Vocabulary (Phrasal Verbs)",n:33,q:"In which sentence does 'to take off' mean 'to remove something from a surface'?",opts:["Take off your shoes. You're getting mud on the carpet.","You need to take the old wax off the floor before you wax it again.","Our plane took off an hour late because of the snow.","If this business takes off, we could make a lot of money.","Alfonso always takes the skin off chicken before he cooks it."],ans:1,tip:"B = шалнаас (гадаргуугаас) лав арилгах. A = гутал тайлах, C = онгоц хөөрөх, D = бизнес өргөжих."},
+{s:"Section 2 — Vocabulary (Phrasal Verbs)",n:34,q:"I think he has the flu because you don't usually throw __________ when you have a cold.",opts:["back","out","on","off","up"],ans:4,tip:"'Throw up' = бөөлжих. Томуу (flu) болоход бөөлжиж болох ч жирийн ханиад (cold) болоход бөөлждөггүй."},
+
+// ─── SECTION 2 — VOCABULARY Task 4 — Idioms (36-38) ───
+{s:"Section 2 — Vocabulary (Idioms)",n:36,q:"Jake and I lost our jobs yesterday. Now we are in the same boat.\nWhat does 'in the same boat' mean?",opts:["They are in the broken boat.","They have a good situation.","They are in the same bad situation.","They are looking for a job.","They are travelling by boat."],ans:2,tip:"'In the same boat' = адил хэцүү нөхцөлд байх. Хоёулаа ажлаасаа халагдсан тул адил нөхцөлд байна."},
+{s:"Section 2 — Vocabulary (Idioms)",n:37,q:"Chimgee got it in the neck because she forgot to turn off the car light last night.\nWhat happened to Chimgee?",opts:["The long drive hurt her neck.","She was punished for the damage to the car battery.","She forgot to turn off the car light.","Her shirt was open at the neck.","She was punished for the damage to the car light."],ans:1,tip:"'Got it in the neck' = шийтгэл хүлээх (идиом). Гэрлийг унтраагүйгээс батарей дууссан тул B зөв."},
+{s:"Section 2 — Vocabulary (Idioms)",n:38,q:"My girlfriend always acts as if she were born yesterday.\nWhat does 'born yesterday' mean here?",opts:["She was born yesterday.","Her boyfriend doesn't know what she really wants.","She believes that the best way to learn is by experience.","She is naive because she doesn't have much experience in life.","His girlfriend is very thoughtful."],ans:3,tip:"'Born yesterday' = туршлага муутай, амьдрал мэдэхгүй, хамаагүй итгэмтгий. D = зөв."},
+
+// ─── SECTION 3 — COMMUNICATION (39-43) ───
+{s:"Section 3 — Communication",n:39,q:"Man: Does Judy prefer saving her money?\nWoman: __________ She loves to buy things.",opts:["Yes, she always saves her money.","Yes, she'd rather save.","No, she wouldn't rather spend her money.","Yes, she prefers saving her money.","No, she'd rather not save."],ans:4,tip:"'She loves to buy things' → мөнгө хэмнэдэггүй гэдэг нь тодорхой. 'No, she'd rather not save' = тийм ээ, хэмнэдэггүй."},
+{s:"Section 3 — Communication",n:40,q:"Girl: I really must be going now.\nBoy: But you've just come. Wouldn't you like to stay for a snack?\nGirl: That's very kind of you, but I mustn't be too late.\nBoy: __________\nGirl: Thanks very much for the party.",opts:["What a pity!","I'd be glad to.","With pleasure.","Sounds great.","What a surprise!"],ans:0,tip:"Охин явахаас татгалзсан тул хөвгүүн харамсалаа илэрхийлнэ. 'What a pity!' = Харамсалтай байна!"},
+{s:"Section 3 — Communication",n:41,q:"Student: Did people there use to be poor?\nTeacher: _________ They used to be rich.",opts:["Yes, they were.","Yes, they did.","No, they didn't.","No, they weren't.","No, people weren't."],ans:2,tip:"'Use to' асуулт/үгүйсгэлд 'did/didn't' туслах үйл үг хэрэглэнэ. 'No, they didn't' = зөв. Тэд баян байсан."},
+
+// ─── SECTION 4 — READING (44-51) ───
+{s:"Section 4 — Reading",n:44,context:"THE WRONG GUY!\n\nThe story of Guy Goma is not one of stupidity. A former taxi driver from the French Congo, Mr Goma was at the BBC TV center for an interview, in the hope of becoming an IT assistant. So when a producer came up to him and said, \"Guy Kewney, isn't it? About the IT thing?\" he agreed, because he thought she had just got the wrong pronunciation of his surname.\n\nMr Goma, who had taught himself English after he moved to England four years previously, was rushed into a studio, where he found himself in front of the cameras, having questions thrown at him. How could he know that the man who'd been sitting on a nearby sofa was also called Guy? In fact Guy Kewney was an IT expert, who was waiting to go on live TV to be interviewed about a legal dispute with Apple computers.\n\n\"It all happened so fast,\" Goma told The Sun newspaper. \"I had just signed my name in reception when someone said 'Follow me.' She was walking so fast that I had to jog to keep up with her. Even though a lady put some make-up on me and I was fitted with a microphone, I just thought it was all part of the job interview and when I realized I was on air, what could I do? I just tried to answer the questions and stay calm.\"\n\nViewers reacted with a mixture of delight and sympathy to the key moment when the BBC's Karen Bowerman introduced Goma as \"Guy Kewney, head of newswireless.net!\" Across his expressive face flit a dozen expressions in a second — mainly shock, fear, guilt and embarrassment. However, instead of saying there had been a mistake, he answered three questions before the BBC staff became aware of what had happened.\n\nMr Goma was finally taken to his interview for the IT post, but despite going through such a bad experience he didn't get the job. Nevertheless, Mr Goma is now in demand as a celebrity, since hundreds of thousands of people have now watched his television appearance online.",q:"What is the article about?",opts:["It highlights the importance of clear communication.","It criticizes the BBC for its unprofessionalism.","It explains the difficulties in learning English.","It discusses the job interview process at the BBC.","It describes a humorous mix-up at the BBC."],ans:4,tip:"Нийтлэл BBC дэх хоёр 'Guy'-ийн буруу андуурсан тухай хошин түүх. E = зөв."},
+{s:"Section 4 — Reading",n:45,context:"THE WRONG GUY! (Дээрх өгүүллэгийг уншина уу)",q:"What is the purpose of going to the BBC TV center for Mr Goma?",opts:["Someone has phoned for a taxi.","He wanted a job.","He was being interviewed on TV on purpose.","He wanted to meet an IT expert.","He watched a TV interview."],ans:1,tip:"Mr Goma IT туслах болох хүсэлтэй BBC-д ажлын ярилцлагад ирсэн. B = зөв."},
+{s:"Section 4 — Reading",n:46,context:"THE WRONG GUY! (Дээрх өгүүллэгийг уншина уу)",q:"What does the article suggest about Mr Goma's decision to follow the producer?",opts:["He was intentionally trying to deceive the BBC staff.","He was excited about being on TV.","He thought his name was mispronounced.","He was curious about the TV studio.","He thought he was being hired immediately."],ans:2,tip:"Producer 'Guy Kewney' гэж дуудахад Goma өөрийн нэрийн дуудлагыг буруу хэлсэн байх гэж бодсон. C = зөв."},
+{s:"Section 4 — Reading",n:47,context:"THE WRONG GUY! (Дээрх өгүүллэгийг уншина уу)",q:"What does the article mention about Mr Goma's behavior during the TV interview?",opts:["He immediately corrected the producer's mistake.","He refused to answer any questions.","He panicked and ran out of the studio.","He took it easy and attempted to answer the questions.","He asked for assistance from the BBC staff."],ans:3,tip:"'I just tried to answer the questions and stay calm' — тайван байж, асуултуудад хариулахыг оролдсон. D = зөв."},
+{s:"Section 4 — Reading",n:48,context:"THE WRONG GUY! (Дээрх өгүүллэгийг уншина уу)",q:"What is implied about the BBC staff's reaction to the mix-up during the interview?",opts:["They realized the mistake only after he had answered several questions.","They were completely unaware until viewers pointed it out.","They knew about the mix-up but continued the interview.","They stopped the interview as soon as they noticed the mistake.","They thought Mr Goma was playing a prank on them."],ans:0,tip:"'He answered three questions before the BBC staff became aware' — BBC ажилчид хэд хэдэн асуултын дараа анзаарсан. A = зөв."},
+{s:"Section 4 — Reading (Summary)",n:49,context:"Дараах өгүүлбэрүүдийн хоосон зайг дүйцэх үгсээр гүйцээ:\nA. since   B. as   C. even though   D. whereas   E. apart from\n\nGuy Goma was at the BBC for a job interview. As the two men had the same name, the producer got confused.",q:"[49] __________ the producer said the wrong name, Guy still went with her to answer the interviewer's question.",opts:["since","as","even though","whereas","apart from"],ans:2,tip:"'Even though' = хэдийгээр...ч гэсэн. Буруу нэр хэлсэн ч Goma дагасан — зөвшилцлийн холбоос."},
+{s:"Section 4 — Reading (Summary)",n:50,context:"Sentence connectors: A. since  B. as  C. even though  D. whereas  E. apart from",q:"Guy Kewney is an IT expert, [50] __________ Guy Goma is an IT assistant.",opts:["since","as","even though","whereas","apart from"],ans:3,tip:"'Whereas' = харин. Хоёр ялгаатай зүйлийг харьцуулах үед хэрэглэнэ."},
+{s:"Section 4 — Reading (Summary)",n:51,context:"Sentence connectors: A. since  B. as  C. even though  D. whereas  E. apart from",q:"[51] __________ looking a bit shocked, Goma gave no other sign that there was something wrong.",opts:["since","as","even though","whereas","apart from"],ans:4,tip:"'Apart from' = -аас бусад. Бага зэрэг цочирдсоноос бусад ямар ч шинж тэмдэг үзүүлэлгүй байсан."},
+
+// ─── PART II — 2.1 WORD FORMS (52-57) ───
+{s:"Part II — 2.1 Үгийн хэлбэр",n:52,context:"The earliest complete calendars were probably based on lunar (a) ____ . But lunar years were not (b) ____ for agricultural purposes. Therefore, to keep in step with the sun, lunar-solar calendars were formed by adding (c) an ____ 'leap' month when the observation of crops made it seem necessary. Eventually the Gregorian civil calendar, a solar calendar that is calculated without (d) ____ to the moon, became the most popular and (e) ____ method of (f) ____ years.",q:"The earliest complete calendars were probably based on lunar (a) __________ .",opts:["observation","observe","observations","to observe","observatory"],ans:2,tip:"'Lunar observations' = сарны ажиглалтууд (олон тоо). Нэр үгийн олон тооны хэлбэр хэрэгтэй."},
+{s:"Part II — 2.1 Үгийн хэлбэр",n:53,context:"...But lunar years were not (b) ____ for agricultural purposes...",q:"But lunar years were not (b) __________ for agricultural purposes.",opts:["convenient","inconvenient","convenience","inconvenience","conveniently"],ans:0,tip:"'Convenient' = тохиромжтой (тэмдэг нэр). 'Not convenient' = тохиромжгүй байсан."},
+{s:"Part II — 2.1 Үгийн хэлбэр",n:54,context:"...lunar-solar calendars were formed by adding (c) an ____ 'leap' month...",q:"...lunar-solar calendars were formed by adding (c) an __________ 'leap' month...",opts:["additionally","addition","added","adding","additional"],ans:4,tip:"'Additional' = нэмэлт (тэмдэг нэр). 'An additional leap month' = нэмэлт сар."},
+{s:"Part II — 2.1 Үгийн хэлбэр",n:55,context:"...the Gregorian civil calendar, a solar calendar that is calculated without (d) ____ to the moon...",q:"...a solar calendar that is calculated without (d) __________ to the moon...",opts:["refer","reference","refers","referring","referred"],ans:1,tip:"'Without reference to' = -д хандалгүй. 'Reference' нэр үг хэрэгтэй."},
+{s:"Part II — 2.1 Үгийн хэлбэр",n:56,context:"...became the most popular and (e) ____ method of (f) ____ years.",q:"...became the most popular and (e) __________ method of measuring years.",opts:["impractical","practical","practice","practicality","practically"],ans:1,tip:"'Practical' = практик (тэмдэг нэр). 'The most popular and practical method' = хамгийн түгээмэл, практик арга."},
+{s:"Part II — 2.1 Үгийн хэлбэр",n:57,context:"...became the most popular and practical method of (f) ____ years.",q:"...became the most popular and practical method of (f) __________ years.",opts:["measurable","measured","measures","measuring","measurement"],ans:3,tip:"'Method of measuring' = хэмжих арга. 'Of + gerund (-ing)' бүтэц шаардлагатай."},
+
+// ─── PART II — 2.2 SYNONYMS & ANTONYMS (58-65) ───
+{s:"Part II — 2.2 Ойролцоо утгатай үг",n:58,q:"The space shuttle covered VAST distances.\n'Vast' үгийн ойролцоо утгатай үгийг сонго:",opts:["huge","varying","hard","very","long"],ans:0,tip:"'Vast' = асар том, гигантын. 'Huge' = маш том — ижил утгатай."},
+{s:"Part II — 2.2 Ойролцоо утгатай үг",n:59,q:"The most unlikely people manage to COLLABORATE successfully.\n'Collaborate' үгийн ойролцоо утгатай үгийг сонго:",opts:["stay together","put together","stand together","get together","work together"],ans:4,tip:"'Collaborate' = хамтран ажиллах. 'Work together' = хамтдаа ажиллах — ижил утга."},
+{s:"Part II — 2.2 Ойролцоо утгатай үг",n:60,q:"She plans to PARTICIPATE in the marathon.\n'Participate' үгийн ойролцоо утгатай үгийг сонго:",opts:["take part in","complete","register","tussle","delay"],ans:0,tip:"'Participate' = оролцох. 'Take part in' = оролцох — ижил утга."},
+{s:"Part II — 2.2 Ойролцоо утгатай үг",n:61,q:"A child's family experiences are CRUCIAL for personality development.\n'Crucial' үгийн ойролцоо утгатай үгийг сонго:",opts:["obvious","evident","extensive","critical","wise"],ans:3,tip:"'Crucial' = чухал. 'Critical' = маш чухал, шийдвэрлэх — ижил утга."},
+{s:"Part II — 2.2 Эсрэг утгатай үг",n:62,q:"She had a COZY little apartment in Boston.\n'Cozy' үгийн ЭСРЭГ утгатай үгийг сонго:",opts:["tidy","dirty","warm","convenient","uncomfortable"],ans:4,tip:"'Cozy' = тухтай, дулаахан. Эсрэг нь 'uncomfortable' = тухгүй, тааламжгүй."},
+{s:"Part II — 2.2 Эсрэг утгатай үг",n:63,q:"The RENOWNED conductor made a guest appearance at the concert.\n'Renowned' үгийн ЭСРЭГ утгатай үгийг сонго:",opts:["well-known","famous","unknown","ordinary","mundane"],ans:2,tip:"'Renowned' = алдартай, нэр хүндтэй. Эсрэг нь 'unknown' = үл мэдэгдэх, алдаргүй."},
+{s:"Part II — 2.2 Эсрэг утгатай үг",n:64,q:"The police CONCEALED the vital evidence.\n'Concealed' үгийн ЭСРЭГ утгатай үгийг сонго:",opts:["hide","revealed","display","released","hidden"],ans:1,tip:"'Conceal' = нуух. Эсрэг нь 'revealed' = илчилсэн. 'Hide' = нуух (ижил утга)."},
+{s:"Part II — 2.2 Эсрэг утгатай үг",n:65,q:"I'm always sea-sick if the sea is ROUGH.\n'Rough' үгийн ЭСРЭГ утгатай үгийг сонго:",opts:["dangerous","stormy","calm","violent","hard"],ans:2,tip:"'Rough' (далай) = давалгаатай, бужигнасан. Эсрэг нь 'calm' = тайван, намуухан."},
+
+// ─── PART II — 2.3 COMPLETE THE TEXT (66-71) ───
+{s:"Part II — 2.3 Текст гүйцээх",n:66,context:"FLOODS\n\nFlooding has returned to parts of the south west after the equivalent of a month's (a) ____ fell in just 48 hours. In parts of Avon, one of the most (b) ____ areas, soldiers have been called in to help evacuate homes which are waist-deep in water. Thirty children had to be (c) ____ from a school bus after they were (d) ____ in flood water near Bristol. Many roads in the country are (e) ____. Weather forecasters have also issued 25 flood (f) ____ in other parts of the west of England. More rain is expected tonight.\n\nWord box: stranded / affected / impassable / warnings / rescued / rainfall",q:"Flooding has returned after the equivalent of a month's (a) __________ fell in just 48 hours.",opts:["stranded","affected","impassable","warnings","rainfall"],ans:4,tip:"'Rainfall' = хур бороо. Нэг сарын хур бороо 48 цагт унасан. Бусад үгс энд тохиромжгүй."},
+{s:"Part II — 2.3 Текст гүйцээх",n:67,context:"FLOODS (Дээрх текстийг уншина уу)",q:"In parts of Avon, one of the most (b) __________ areas, soldiers have been called in to help evacuate homes.",opts:["stranded","affected","impassable","warnings","rainfall"],ans:1,tip:"'Affected' = нөлөөлөгдсөн, хохирсон. Усны гамшгаас хамгийн их хохирсон газар нутаг."},
+{s:"Part II — 2.3 Текст гүйцээх",n:68,context:"FLOODS (Дээрх текстийг уншина уу)",q:"Thirty children had to be (c) __________ from a school bus after they were stranded in flood water.",opts:["stranded","affected","impassable","warnings","rescued"],ans:4,tip:"'Rescued' = аврагдсан. Хүүхдүүдийг автобуснаас аварсан."},
+{s:"Part II — 2.3 Текст гүйцээх",n:69,context:"FLOODS (Дээрх текстийг уншина уу)",q:"Thirty children had to be rescued from a school bus after they were (d) __________ in flood water near Bristol.",opts:["stranded","affected","impassable","warnings","rescued"],ans:0,tip:"'Stranded' = гацсан, ухарч гарах боломжгүй болсон. Усанд гацсан."},
+{s:"Part II — 2.3 Текст гүйцээх",n:70,context:"FLOODS (Дээрх текстийг уншина уу)",q:"Many roads in the country are (e) __________.",opts:["stranded","affected","impassable","warnings","rescued"],ans:2,tip:"'Impassable' = нэвтрэх боломжгүй. Усны улмаас олон зам хаагдсан."},
+{s:"Part II — 2.3 Текст гүйцээх",n:71,context:"FLOODS (Дээрх текстийг уншина уу)",q:"Weather forecasters have also issued 25 flood (f) __________ in other parts of England.",opts:["stranded","affected","impassable","warnings","rescued"],ans:3,tip:"'Warnings' = анхааруулга. 25 үерийн анхааруулга гаргасан."}
+];
+
+let cur=0,answers=new Array(Q.length).fill(null),submitted=false;
+
+function startTest(){
+  document.getElementById('cover-view').style.display='none';
+  document.getElementById('test-view').style.display='block';
+  window.scrollTo(0,0);
+  render();
+}
+
+function render(){
+  const q=Q[cur];
+  const prog=Math.round(((cur+1)/Q.length)*100);
+  document.getElementById('prog').style.width=prog+'%';
+  document.getElementById('counter').textContent=(cur+1)+' / '+Q.length;
+  const letters=['A','B','C','D','E'];
+  let html='<div class="section-title">'+q.s+'</div>';
+  if(q.context){
+    const isPassage=q.context.length>200;
+    html+='<div class="context-block'+(isPassage?' passage':'')+'">';
+    html+='<div class="context-label">📖 Уншилтын хэсэг</div>';
+    html+=escHtml(q.context)+'</div>';
+  }
+  html+='<div class="q-block">';
+  html+='<div class="q-text"><span class="q-num">'+q.n+'</span>'+escHtml(q.q)+'</div>';
+  html+='<div class="options">';
+  q.opts.forEach((o,i)=>{
+    let cls='opt';
+    if(submitted){
+      if(i===q.ans) cls+=' show-correct';
+      else if(answers[cur]===i&&i!==q.ans) cls+=' wrong';
+    } else {
+      if(answers[cur]===i) cls+=' selected';
+    }
+    html+='<button type="button" class="'+cls+'" onclick="pick('+i+')">'+
+      '<span class="opt-letter">'+letters[i]+'</span>'+
+      '<span class="opt-label">'+escHtml(o)+'</span>'+
+    '</button>';
+  });
+  html+='</div>';
+  if(submitted){
+    html+='<div class="explanation show"><strong>💡 Тайлбар:</strong> '+q.tip+'</div>';
+  }
+  html+='</div>';
+  document.getElementById('q-container').innerHTML=html;
+  document.getElementById('prev-btn').style.display=cur>0?'':'none';
+  document.getElementById('next-btn').style.display=cur<Q.length-1?'':'none';
+  document.getElementById('submit-btn').style.display=(cur===Q.length-1&&!submitted)?'':'none';
+}
+
+function escHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function pick(i){
+  if(submitted) return;
+  answers[cur]=i;
+  render();
+}
+
+function goTo(i){
+  if(i<0||i>=Q.length) return;
+  cur=i; render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function submitTest(){
+  submitted=true;
+  document.getElementById('test-view').style.display='none';
+  const sv=document.getElementById('score-view');
+  sv.style.display='block';
+  let correct=0,wrong=0,skip=0;
+  Q.forEach((q,i)=>{
+    if(answers[i]===null) skip++;
+    else if(answers[i]===q.ans) correct++;
+    else wrong++;
+  });
+  const pct=Math.round((correct/Q.length)*100);
+  document.getElementById('sc-pct').textContent=pct+'%';
+  const circumference=314;
+  const offset=circumference-(circumference*pct/100);
+  setTimeout(()=>{document.getElementById('ring-fg').style.strokeDashoffset=offset},100);
+  const grade=pct>=90?'🏆 Маш сайн! Гайхалтай!':pct>=75?'⭐ Сайн! Цааш хичээ!':pct>=60?'📗 Дунд зэрэг':'📕 Дахин давтан суралц';
+  document.getElementById('sc-grade').textContent=grade;
+  document.getElementById('sc-desc').textContent=correct+' / '+Q.length+' зөв хариулсан';
+  const totalScore=Math.round(200+(correct/Q.length)*600);
+  document.getElementById('sc-correct').textContent=correct;
+  document.getElementById('sc-wrong').textContent=wrong;
+  document.getElementById('sc-skip').textContent=skip;
+  document.getElementById('sc-score').textContent=totalScore+' / 800';
+}
+
+function showReview(){
+  document.getElementById('score-view').style.display='none';
+  const rv=document.getElementById('review-view');
+  rv.style.display='block';
+  const letters=['A','B','C','D','E'];
+  let html='<div class="review-heading">Бүх асуултын шинжилгээ</div>';
+  let hasWrong=false;
+  Q.forEach((q,i)=>{
+    const isWrong=answers[i]!==q.ans;
+    if(isWrong) hasWrong=true;
+    const cls=isWrong?'bad':'ok';
+    const icon=isWrong?'✕':'✓';
+    const yourAns=answers[i]!==null?letters[answers[i]]+') '+q.opts[answers[i]]:'Хариулаагүй';
+    const corrAns=letters[q.ans]+') '+q.opts[q.ans];
+    html+='<div class="review-item '+cls+'">'+
+      '<span class="ri-icon">'+icon+'</span>'+
+      '<div style="flex:1">'+
+        '<div class="ri-text"><strong>'+q.n+'.</strong> '+escHtml(q.q.substring(0,80))+(q.q.length>80?'...':'')+'</div>'+
+        (isWrong?'<div class="ri-ans"><span class="wrong-ans">Таны хариулт: '+escHtml(yourAns)+'</span></div>':'')+
+        '<div class="ri-ans"><span class="correct">Зөв хариулт: '+escHtml(corrAns)+'</span></div>'+
+        '<div class="ri-tip">'+q.tip+'</div>'+
+      '</div>'+
+    '</div>';
+  });
+  if(!hasWrong) html+='<div class="all-correct">🎉 Бүх асуултыг зөв хариуллаа!</div>';
+  document.getElementById('review-content').innerHTML=html;
+}
+
+function backToScore(){
+  document.getElementById('review-view').style.display='none';
+  document.getElementById('score-view').style.display='block';
+}
+
+
+function restartTest(){
+  cur=0;answers=new Array(Q.length).fill(null);submitted=false;
+  document.getElementById('score-view').style.display='none';
+  document.getElementById('review-view').style.display='none';
+  document.getElementById('cover-view').style.display='flex';
+}
+</script>
+</body>
+</html>
